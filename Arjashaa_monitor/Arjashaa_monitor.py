@@ -1,0 +1,585 @@
+import turtle #импортируем библиотеку черепашки
+import random #импортируем библиотеку для генерации случайных цветов
+from datetime import datetime #импорт модуля даты и времени
+from collections import Counter #импорт счётчика
+import math
+
+button_list = []   #сюда будем складывать названия кнопок
+
+colors = ["coral", "forestgreen", "cyan", "magenta", "gold", "orange"] #список доступных цветов
+t = turtle.Turtle() #создаём объект черепашки для рисования
+t.shape("triangle") #устанавливаем форму курсора
+window = turtle.Screen() #создаём окно (холст)
+window.setup(400, 250) #задаём размеры окна
+
+user_color = input("Введите цвет для монитора: ") #спрашиваем у пользователя цвет для монитора
+
+#монитор
+t.speed(0) #устанавливаем максимальную скорость отрисовки
+t.width(8) #задаём толщину линии
+t.begin_fill() #начинаем заливку фигуры
+t.forward(150) #двигаемся вперёд на 150 пикселей
+t.left(90) #поворачиваем налево на 90 градусов
+t.forward(90) #рисуем вторую сторону
+t.left(90) #поворот налево
+t.forward(150)
+t.left(90)
+t.forward(90)
+t.up() #поднимаем перо (не рисуем)
+t.left(180)
+t.forward(7) #делаем отступ для рамки
+t.right(90) #поворот направо
+t.forward(7)
+t.down() #опускаем перо (продолжаем рисовать)
+t.end_fill() #завершаем заливку
+
+#серая рамка
+t.begin_fill() 
+t.color(user_color) #используем цвет, который выбрал пользователь
+t.width(10)
+t.forward(135)
+t.left(90)
+t.forward(76)
+t.left(90)
+t.forward(135)
+t.left(90)
+t.forward(76)
+t.up()
+t.left(180)
+t.forward(8)
+t.right(90)
+t.forward(7)
+t.down()
+t.end_fill()
+
+#синий экран
+t.begin_fill()  
+t.color("royal blue") #устанавливаем синий цвет
+t.width(11)
+t.forward(20)
+t.forward(70)
+t.forward(30)
+t.left(90)
+t.forward(60)
+t.left(90)
+t.forward(120)
+t.left(90)
+t.forward(60)
+t.left(90)
+t.forward(120)
+t.end_fill()
+
+#строка
+t.color("silver") #устанавливаем серебристый цвет
+t.up()
+t.left(180)
+t.forward(30)
+t.down()
+t.forward(70)
+t.up()
+t.forward(20)
+t.right(90)
+t.forward(14)
+
+#экран с диаграммой
+t.begin_fill()
+t.color("white") #белый фон для экрана
+t.right(90)
+t.forward(10)
+t.forward(75)
+t.left(90)
+t.forward(39)
+t.left(90)
+t.forward(75)
+t.left(90)
+t.forward(39)
+t.end_fill()
+
+#квадратик
+t.color("darkgray") #темно-серый цвет
+t.left(90)
+t.forward(10)
+t.begin_fill()
+t.left(90)
+t.forward(10)
+t.forward(15)
+t.right(90)
+t.forward(15)
+t.right(90)
+t.forward(15)
+t.right(90)
+t.forward(15)
+t.end_fill() #завершаем заливку
+t.goto(20, 33) #перемещаем черепашку в точку с координатами
+t.right(180)
+t.up()
+t.forward(38)
+
+#диаграмма
+my_colors = random.sample(colors, 4) #выбираем 4 уникальных цвета для столбцов
+t.left(90)
+t.down()
+t.color(my_colors[0]) #берем первый уникальный цвет
+t.forward(15)
+t.up()
+t.right(180)
+t.forward(15)
+t.left(90)
+t.forward(9)
+t.left(90)
+t.down()
+t.color(my_colors[1]) #берем второй уникальный цвет
+t.forward(27)
+t.up()
+t.right(180)
+t.forward(13)
+t.left(90)
+t.forward(9)
+t.right(90)
+t.down()
+t.color(my_colors[2]) #берем третий уникальный цвет
+t.forward(14)
+t.up()
+t.left(90)
+t.forward(9)
+t.left(90)
+t.down()
+t.color(my_colors[3]) #берем четвертый уникальный цвет
+t.forward(27)
+t.up()
+t.right(180)
+t.forward(27)
+t.left(90)
+t.forward(9)
+
+#кнопки
+t.forward(32)
+t.right(90)
+t.forward(10)
+t.down()
+t.color("dimgray") #темно-серый цвет для первой кнопки
+t.width(12)
+t.forward(1) #первая кнопка
+t.left(180)
+t.up()
+t.forward(14)
+
+t.color("yellow") #устанавливаем желтый цвет для остальных
+for _ in range(3): #цикл для 3 желтых кнопок
+    t.down() #опускаем перо
+    t.forward(1) #рисуем кнопку
+    t.up() #поднимаем перо
+    t.forward(14) #отступ до следующей
+
+t.goto(0, 0) #возвращаемся в центр экрана
+t.right(180)
+
+#подставка
+t.color("black") #черный цвет
+t.up()
+t.forward(8)
+t.left(90)
+t.forward(50)
+t.down()
+t.forward(50)
+t.up()
+t.right(90)
+t.forward(7)
+t.right(90)
+t.forward(10)
+t.down()
+t.forward(30)
+t.up()
+t.forward(10) 
+t.left(90)
+t.forward(6)
+t.left(90)
+t.down()
+t.forward(50)
+
+#клавиатура
+t.width(8)
+t.up()
+t.goto(0, 0)
+t.right(90)
+t.forward(45)
+t.left(90)
+t.down()
+t.color("gray") #серый цвет корпуса
+t.pencolor("black") #черный контур
+t.begin_fill()
+t.forward(150)
+t.up()
+t.right(60)
+t.down()
+t.forward(50)
+t.right(120)
+t.forward(200)
+t.right(120)
+t.forward(50)
+t.end_fill()
+t.color("black")
+t.left(180)
+t.forward(50)
+t.up()
+t.left(120)
+t.forward(20)
+t.left(90)
+t.width(10)
+t.forward(8)
+t.down()
+t.forward(1)
+button_list.append("кнопка") #добавляем кнопки в список для подсчёта
+t.up()
+t.right(90)
+t.forward(18)
+t.right(90)
+t.down()
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.left(90)
+t.width(12)
+t.forward(142)
+t.left(90)
+t.down()
+t.width(10)
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.left(90)
+t.forward(18)
+t.down()
+t.left(90)
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.right(90)
+t.forward(18)
+t.down()
+t.forward(90)
+t.up()
+t.forward(38)
+t.right(90)
+t.forward(12)
+t.right(90)
+t.forward(14)
+t.left(90)
+t.down()
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.right(90)
+t.forward(18)
+t.down()
+t.right(90)
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.left(90)
+t.forward(18)
+t.down()
+t.left(90)
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.right(90)
+t.forward(18)
+t.down()
+t.right(90)
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.left(90)
+t.forward(18)
+t.down()
+t.left(90)
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.right(90)
+t.forward(18)
+t.down()
+t.right(90)
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.left(90)
+t.forward(18)
+t.down()
+t.left(90)
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.right(90)
+t.forward(18)
+t.down()
+t.right(90)
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.left(90)
+t.forward(16)
+t.down()
+t.left(90)
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.forward(10)
+t.left(90)
+t.forward(7)
+t.down()
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.forward(17)
+t.down()
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.forward(17)
+t.down()
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.forward(17)
+t.down()
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.forward(17)
+t.down()
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.forward(17)
+t.down()
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.forward(17)
+t.down()
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.forward(17)
+t.down()
+t.forward(1)
+button_list.append("кнопка")
+t.up()
+t.forward(100)
+t.right(90)
+t.forward(140)
+t.left(90)
+t.forward(60)
+t.left(90)
+t.forward(30)
+t.left(180)
+
+#логотип python
+t.width(10)
+t.pencolor("white") #белый контур для логотипа
+t.down()
+#
+t.forward(20)
+t.up()
+t.forward(6)
+t.right(90)
+t.forward(6)
+t.down()
+#
+t.forward(50)
+t.up()
+t.forward(6)
+t.right(90)
+t.forward(6)
+t.down()
+#
+t.forward(58)
+t.up()
+t.left(180)
+t.forward(24)
+t.right(90)
+t.down()
+#
+t.forward(20)
+t.up()
+t.forward(6)
+t.right(90)
+t.forward(6)
+t.down()
+#
+t.forward(50)
+t.up()
+t.forward(6)
+t.right(90)
+t.forward(6)
+t.down()
+#
+t.forward(50)
+t.up()
+t.right(180)
+t.forward(30)
+t.right(90)
+t.forward(6)
+t.down()
+#
+t.forward(20)
+t.up()
+t.forward(6)
+t.right(90)
+t.forward(6)
+t.down()
+#
+t.forward(50)
+t.up()
+t.forward(6)
+t.right(90)
+t.forward(6)
+t.down()
+#
+t.forward(60)
+t.up()
+t.forward(3)
+t.right(90)
+t.down()
+#
+t.forward(60)
+t.up()
+t.left(180)
+t.forward(60)
+t.left(90)
+t.forward(30)
+t.right(90)
+t.forward(6)
+t.down()
+#
+t.forward(14)
+t.up()
+t.forward(6)
+t.right(90)
+t.forward(6)
+t.down()
+#
+t.forward(50)
+t.up()
+t.forward(6)
+t.right(90)
+t.forward(6)
+t.down()
+#
+t.forward(50)
+
+#первый питон
+t.up()
+t.left(180)
+t.forward(21)
+t.right(90)
+t.forward(25)
+t.right(90)
+t.down()
+t.color("blue")  #синий цвет питона
+t.begin_fill()
+t.forward(45)
+t.up()
+t.right(90)
+t.forward(5)
+t.down()
+t.forward(44)
+t.right(90)
+t.forward(61)
+t.left(90)
+t.forward(30)
+t.right(90)
+t.forward(12)
+t.right(90)
+t.forward(47)
+t.right(90)
+t.forward(54)
+t.left(90)
+t.forward(15)
+t.left(90)
+t.forward(29)
+t.right(90)
+t.forward(17)
+t.end_fill()
+
+#второй питон
+t.up()
+t.right(90)
+t.forward(60)
+t.right(90)
+t.forward(38)
+t.left(90)
+t.forward(5)
+t.down()
+t.color("gold") #желтый цвет питона
+t.begin_fill()
+t.forward(9)
+t.right(90)
+t.forward(48)
+t.right(90)
+t.forward(54)
+t.left(90)
+t.forward(15)
+t.left(90)
+t.forward(27)
+t.right(90)
+t.forward(18)
+t.right(90)
+t.forward(45)
+t.right(90)
+t.forward(52)
+t.right(90)
+t.forward(60)
+t.left(90)
+t.forward(28)
+t.end_fill()
+
+#глазки
+t.up()
+t.color("white")
+t.right(180)
+t.forward(47)
+t.forward(25)
+t.right(90)
+t.forward(20)
+t.down()
+t.forward(2) #первый глазик
+t.up()
+t.forward(30)
+t.right(90)
+t.forward(102)
+t.left(90)
+t.forward(3)
+t.down()
+t.forward(2) #второй глазик
+t.up()
+t.forward(70)
+
+#выводим текущее время на экран
+now = datetime.now()
+t.up()
+t.goto(30, 54) #координаты рядом с диаграммой на белом фоне
+t.color("black")
+t.write(now.strftime("%H:%M"), font=("Arial", 9, "bold")) #выводим время
+
+btn_counter = Counter(button_list) #создаём счётчик для подсчёта кнопок
+total_buttons = sum(btn_counter.values()) #вычисляем общее количество кнопок
+t.goto(-178, 99) #координаты над логотипом
+t.color("black")
+t.write(f"Всего кнопок на клавиатуре: {total_buttons}", font=("Arial", 9, "bold")) #выводим количество кнопок
+
+#вычисляем диагональ всего окна программы через math
+window_width = 400 #ширина окна из window.setup
+window_height = 250 #высота окна из window.setup
+window_diagonal = math.sqrt(window_width**2 + window_height**2)
+
+t.up()
+t.goto(-178, 85)  #координаты над логотипом
+t.color("black")
+t.write(f"Диагональ окна: {window_diagonal:.1f} пикс.", font=("Arial", 9, "bold")) #выводим диагональ
+
+t.right(90) #уводим черепашку, чтобы не перекрывала изображение
+t.forward(700)
+turtle.done() #завершение программы
