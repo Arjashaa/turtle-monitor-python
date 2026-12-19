@@ -10,3 +10,5 @@
 - datetime — вывод текущего времени
 - collections — подсчёт кнопок
 - math — вычисление диагонали окна
+
+Arjashaa_monitor/monitor_screenshot.png
