@@ -12,4 +12,7 @@
 - collections — подсчёт кнопок
 - math — вычисление диагонали окна
 
-![Компьютерный монитор](monitor_screenshot.png)
+html
+<p align="center">
+  <img src="monitor_screenshot.png" width="600">
+</p>
