@@ -11,4 +11,4 @@
 - collections — подсчёт кнопок
 - math — вычисление диагонали окна
 
-<img src="Arjashaa_monitor/monitor_screenshot.png" width="600">
+<img src="Arjashaa_monitor/monitor_screenshot.png" width="500">
